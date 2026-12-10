@@ -13,10 +13,18 @@
 
 <a href={resolve('/(protected)/todos')}>Back to my to-dos</a>
 
-<p>{data.todo.text}</p>
+<form method="POST" action="?/save">
+	<label for="text">To-do:</label>
+	<textarea id="text" name="text" rows="6" required>{data.todo.text}</textarea>
+	<button type="submit">Save</button>
+</form>
 
 {#if data.todo.done}
 	<p>Status: Completed</p>
 {:else}
 	<p>Status: Not completed</p>
+
+	<form method="POST" action="?/complete">
+		<button type="submit">Mark done</button>
+	</form>
 {/if}
