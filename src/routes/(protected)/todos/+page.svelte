@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -9,6 +10,8 @@
 </svelte:head>
 
 <h1>My To-Dos</h1>
+
+<a href={resolve('/(protected)/done')}>View completed to-dos</a>
 
 <form method="POST" action="?/create">
 	<label for="text">New to-do:</label>
@@ -23,7 +26,7 @@
 
 			<form method="POST" action="?/complete">
 				<input type="hidden" name="id" value={todo.id} />
-				<button type="submit">Mark done</button>
+				<button type="submit">Mark as done</button>
 			</form>
 		</li>
 	{/each}

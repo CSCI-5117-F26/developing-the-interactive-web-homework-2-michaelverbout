@@ -1,0 +1,26 @@
+import { redirect } from '@sveltejs/kit';
+import { db } from '#lib/mongo.js';
+import type { Todo } from '#lib/todo.js';
+import type { PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async ({ locals }) => {
+	if (!locals.user) {
+		redirect(303, '/');
+	}
+
+	const todos = await db
+		.collection<Todo>('todos')
+		.find({
+			user_id: locals.user.id,
+			done: true
+		})
+		.sort({ created_at: -1 })
+		.toArray();
+
+	return {
+		todos: todos.map((todo) => ({
+			id: todo._id.toString(),
+			text: todo.text
+		}))
+	};
+};
