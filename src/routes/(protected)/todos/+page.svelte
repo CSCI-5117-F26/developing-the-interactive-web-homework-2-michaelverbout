@@ -22,7 +22,9 @@
 <ul>
 	{#each data.todos as todo (todo.id)}
 		<li>
-			{todo.text}
+			<a href={resolve('/(protected)/todo/[id]', { id: todo.id })}>
+				{todo.text}
+			</a>
 
 			<form method="POST" action="?/complete">
 				<input type="hidden" name="id" value={todo.id} />

@@ -15,6 +15,10 @@
 
 <ul>
 	{#each data.todos as todo (todo.id)}
-		<li><s>{todo.text}</s></li>
+		<li>
+			<a href={resolve('/(protected)/todo/[id]', { id: todo.id })}>
+				<s>{todo.text}</s>
+			</a>
+		</li>
 	{/each}
 </ul>
