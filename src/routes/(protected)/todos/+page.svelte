@@ -18,6 +18,13 @@
 
 <ul>
 	{#each data.todos as todo (todo.id)}
-		<li>{todo.text}</li>
+		<li>
+			{todo.text}
+
+			<form method="POST" action="?/complete">
+				<input type="hidden" name="id" value={todo.id} />
+				<button type="submit">Mark done</button>
+			</form>
+		</li>
 	{/each}
 </ul>
