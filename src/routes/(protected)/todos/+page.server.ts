@@ -1,8 +1,34 @@
 import { redirect } from '@sveltejs/kit';
-import type { PageServerLoad } from './$types';
+import { db } from '#lib/mongo.js';
+import type { Todo } from '#lib/todo.js';
+import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {
 	if (!locals.user) {
 		redirect(303, '/');
 	}
 };
+
+export const actions = {
+	create: async ({ request, locals }) => {
+		if (!locals.user) {
+			redirect(303, '/');
+		}
+
+		const form_data = await request.formData();
+		const text = form_data.get('text');
+
+		if (typeof text !== 'string' || !text.trim()) {
+			return;
+		}
+
+		await db.collection<Todo>('todos').insertOne({
+			user_id: locals.user.id,
+			text: text.trim(),
+			done: false,
+			created_at: new Date()
+		});
+
+		redirect(303, '/todos');
+	}
+} satisfies Actions;
