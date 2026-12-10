@@ -3,10 +3,26 @@ import { db } from '#lib/mongo.js';
 import type { Todo } from '#lib/todo.js';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = ({ locals }) => {
+export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {
 		redirect(303, '/');
 	}
+
+	const todos = await db
+		.collection<Todo>('todos')
+		.find({
+			user_id: locals.user.id,
+			done: false
+		})
+		.sort({ created_at: -1 })
+		.toArray();
+
+	return {
+		todos: todos.map((todo) => ({
+			id: todo._id.toString(),
+			text: todo.text
+		}))
+	};
 };
 
 export const actions = {

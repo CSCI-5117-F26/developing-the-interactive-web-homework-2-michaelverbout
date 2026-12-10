@@ -1,3 +1,9 @@
+<script lang="ts">
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+</script>
+
 <svelte:head>
 	<title>My To-Dos | MV Todo</title>
 </svelte:head>
@@ -9,3 +15,9 @@
 	<input type="text" id="text" name="text" required />
 	<button type="submit">Add</button>
 </form>
+
+<ul>
+	{#each data.todos as todo (todo.id)}
+		<li>{todo.text}</li>
+	{/each}
+</ul>
