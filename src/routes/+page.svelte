@@ -4,7 +4,7 @@
 	async function login() {
 		await authClient.signIn.social({
 			provider: 'github',
-			callbackURL: '/'
+			callbackURL: '/todos'
 		});
 	}
 </script>
