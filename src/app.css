@@ -1,0 +1,14 @@
+html {
+	background: linear-gradient(135deg, #101827, #191c32 50%, #28203e);
+	min-height: 100vh;
+}
+
+body {
+	min-height: 100vh;
+	background: transparent;
+}
+
+.box {
+	background-color: #242838;
+	border: 1px solid #50556b;
+}

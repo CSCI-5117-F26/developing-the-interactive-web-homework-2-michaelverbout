@@ -9,26 +9,52 @@
 	<title>My To-Dos | MV Todo</title>
 </svelte:head>
 
-<h1>My To-Dos</h1>
+<h1 class="title is-3">My To-Dos</h1>
 
-<a href={resolve('/(protected)/done')}>View completed to-dos</a>
+<div class="tabs is-boxed is-fullwidth">
+	<ul>
+		<li class="is-active">
+			<a href={resolve('/(protected)/todos')}>Active</a>
+		</li>
+		<li>
+			<a href={resolve('/(protected)/done')}>Completed</a>
+		</li>
+	</ul>
+</div>
 
-<form method="POST" action="?/create">
-	<label for="text">New to-do:</label>
-	<input type="text" id="text" name="text" required />
-	<button type="submit">Add</button>
+<form class="box" method="POST" action="?/create">
+	<label class="label" for="text">New to-do</label>
+
+	<div class="field has-addons">
+		<div class="control is-expanded">
+			<input
+				class="input"
+				type="text"
+				id="text"
+				name="text"
+				placeholder="Enter a new to-do..."
+				required
+			/>
+		</div>
+
+		<div class="control">
+			<button class="button" type="submit">Add</button>
+		</div>
+	</div>
 </form>
+
+<h2 class="title is-5">Active items</h2>
 
 <ul>
 	{#each data.todos as todo (todo.id)}
-		<li>
+		<li class="box mb-3 is-flex is-align-items-center is-justify-content-space-between">
 			<a href={resolve('/(protected)/todo/[id]', { id: todo.id })}>
 				{todo.text}
 			</a>
 
 			<form method="POST" action="?/complete">
 				<input type="hidden" name="id" value={todo.id} />
-				<button type="submit">Mark as done</button>
+				<button class="button is-small" type="submit">Mark as done</button>
 			</form>
 		</li>
 	{/each}
