@@ -9,6 +9,28 @@ body {
 	color: #e8eaf2;
 }
 
+.title {
+	color: #f1f3fa;
+}
+
+.subtitle {
+	color: #c4c9d8;
+}
+
+.input,
+.textarea {
+	border-color: #50556b;
+	color: #e8eaf2;
+}
+
+.app-header {
+	border-bottom: 1px solid #50556b;
+}
+
+.app-accent {
+	color: #818cf8;
+}
+
 .box {
 	background-color: #242838;
 	border: 1px solid #50556b;
@@ -78,6 +100,65 @@ hr {
 .button.is-link:focus-visible {
 	outline: 2px solid #bfcaff;
 	outline-offset: 2px;
+}
+
+.logout-button {
+	background-color: #292e45;
+	border-color: #6874b5;
+	color: #d9dfff;
+	font-weight: 500;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease;
+}
+
+.logout-button:hover {
+	background-color: #383f60;
+	border-color: #818cf8;
+	color: #f1f3fa;
+}
+
+.logout-button:focus-visible {
+	outline: 2px solid #818cf8;
+	outline-offset: 2px;
+}
+
+.button.complete-button {
+	background-color: #203b35;
+	border-color: #488975;
+	color: #9ee5c9;
+	font-weight: 500;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.button.complete-button:hover {
+	background-color: #305447;
+	border-color: #75c7a8;
+	color: #d1fae5;
+}
+
+.button.complete-button:focus-visible {
+	outline: 2px solid #75c7a8;
+	outline-offset: 2px;
+}
+
+.tag.completed-tag {
+	background-color: #294b40;
+	border: 1px solid #488975;
+	color: #9ee5c9;
+	font-weight: 500;
+}
+
+.todo-item {
+	transition:
+		border-color 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.todo-item:hover,
+.todo-item:focus-within {
+	background-color: #2b3044;
+	border-color: #818cf8;
 }
 
 @media screen and (max-width: 768px) {

@@ -13,7 +13,7 @@
 	<h1 class="title is-3 mb-0">To-Do Details</h1>
 
 	{#if data.todo.done}
-		<span class="tag is-success is-light">Completed</span>
+		<span class="tag completed-tag">Completed</span>
 	{:else}
 		<span class="tag">Active</span>
 	{/if}
@@ -41,7 +41,7 @@
 
 		{#if !data.todo.done}
 			<form method="POST" action="?/complete">
-				<button class="button" type="submit">Mark as done</button>
+				<button class="button complete-button" type="submit">Mark as done</button>
 			</form>
 		{/if}
 	</div>

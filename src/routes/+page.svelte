@@ -15,7 +15,9 @@
 
 <div class="splash-container is-flex is-align-items-center is-justify-content-center">
 	<div class="box login-box has-text-centered">
-		<h1 class="title is-2 mb-3">MV Todo</h1>
+		<h1 class="title is-2 mb-3">
+			<span class="app-accent">✓</span> MV Todo
+		</h1>
 
 		<p class="subtitle is-6 mb-5">Because remembering is hard.</p>
 

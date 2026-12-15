@@ -21,7 +21,9 @@
 
 		<hr />
 
-		<a class="button is-fullwidth" href={resolve('/(protected)/todos')}> ← Back to my to-dos </a>
+		<a class="button is-link is-fullwidth" href={resolve('/(protected)/todos')}>
+			← Back to my to-dos
+		</a>
 	</div>
 </div>
 

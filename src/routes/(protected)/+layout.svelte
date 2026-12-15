@@ -17,10 +17,12 @@
 	}
 </script>
 
-<header class="is-flex is-justify-content-space-between is-align-items-center mb-5">
-	<span class="title is-4 mb-0">MV Todo</span>
+<header class="app-header is-flex is-justify-content-space-between is-align-items-center pb-4 mb-5">
+	<span class="title is-4 mb-0">
+		<span class="app-accent">✓</span> MV Todo
+	</span>
 
-	<button class="button is-small" type="button" onclick={logout}> Log out </button>
+	<button class="button logout-button" type="button" onclick={logout}>Log out</button>
 </header>
 
 <main>
