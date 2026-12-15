@@ -6,9 +6,32 @@ html {
 body {
 	min-height: 100vh;
 	background: transparent;
+	color: #e8eaf2;
 }
 
 .box {
 	background-color: #242838;
 	border: 1px solid #50556b;
+}
+
+a {
+	color: #bfcaff;
+}
+
+a:hover {
+	color: #e0e5ff;
+}
+
+.tabs a {
+	color: #c4c9d8;
+}
+
+.tabs li.is-active a {
+	color: #bfcaff;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+	color: #a5adbf;
+	opacity: 1;
 }
