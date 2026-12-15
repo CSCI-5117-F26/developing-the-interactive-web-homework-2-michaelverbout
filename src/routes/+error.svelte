@@ -7,12 +7,31 @@
 	<title>{page.status} | MV Todo</title>
 </svelte:head>
 
-{#if page.status === 404}
-	<h1>404 - Page Not Found</h1>
-	<p>The requested page could not be found.</p>
-{:else}
-	<h1>Error {page.status}</h1>
-	<p>{page.error?.message}</p>
-{/if}
+<div class="error-container is-flex is-align-items-center is-justify-content-center">
+	<div class="box error-box has-text-centered p-6">
+		<h1 class="title is-1 mb-3">{page.status}</h1>
 
-<a href={resolve('/(protected)/todos')}>Back to my to-dos</a>
+		{#if page.status === 404}
+			<h2 class="title is-4 mb-3">Page Not Found</h2>
+			<p>The requested page could not be found.</p>
+		{:else}
+			<h2 class="title is-4 mb-3">An Error Occurred</h2>
+			<p>{page.error?.message}</p>
+		{/if}
+
+		<hr />
+
+		<a class="button is-fullwidth" href={resolve('/(protected)/todos')}> ← Back to my to-dos </a>
+	</div>
+</div>
+
+<style>
+	.error-container {
+		min-height: 80vh;
+	}
+
+	.error-box {
+		width: 100%;
+		max-width: 480px;
+	}
+</style>
