@@ -9,22 +9,40 @@
 	<title>To-Do | MV Todo</title>
 </svelte:head>
 
-<h1>To-Do</h1>
+<div class="is-flex is-justify-content-space-between is-align-items-center mb-4">
+	<h1 class="title is-3 mb-0">To-Do Details</h1>
 
-<a href={resolve('/(protected)/todos')}>Back to my to-dos</a>
+	{#if data.todo.done}
+		<span class="tag is-success is-light">Completed</span>
+	{:else}
+		<span class="tag">Active</span>
+	{/if}
+</div>
 
-<form method="POST" action="?/save">
-	<label for="text">To-do:</label>
-	<textarea id="text" name="text" rows="6" required>{data.todo.text}</textarea>
-	<button type="submit">Save</button>
-</form>
+<p class="mb-4">
+	<a href={resolve('/(protected)/todos')}>← Back to my to-dos</a>
+</p>
 
-{#if data.todo.done}
-	<p>Status: Completed</p>
-{:else}
-	<p>Status: Not completed</p>
+<div class="box">
+	<form id="edit-todo" method="POST" action="?/save">
+		<div class="field">
+			<label class="label" for="text">To-do</label>
 
-	<form method="POST" action="?/complete">
-		<button type="submit">Mark done</button>
+			<div class="control">
+				<textarea class="textarea" id="text" name="text" rows="6" required
+					>{data.todo.text}</textarea
+				>
+			</div>
+		</div>
 	</form>
-{/if}
+
+	<div class="is-flex is-justify-content-space-between is-align-items-center mt-4">
+		<button class="button" type="submit" form="edit-todo">Save</button>
+
+		{#if !data.todo.done}
+			<form method="POST" action="?/complete">
+				<button class="button" type="submit">Mark as done</button>
+			</form>
+		{/if}
+	</div>
+</div>
