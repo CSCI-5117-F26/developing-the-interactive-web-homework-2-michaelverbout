@@ -35,3 +35,8 @@ a:hover {
 	color: #a5adbf;
 	opacity: 1;
 }
+
+hr {
+	background-color: #50556b;
+	height: 1px;
+}

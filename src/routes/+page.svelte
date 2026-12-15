@@ -13,8 +13,25 @@
 	<title>MV Todo</title>
 </svelte:head>
 
-<h1>MV Todo</h1>
+<div class="splash-container is-flex is-align-items-center is-justify-content-center">
+	<div class="box login-box has-text-centered p-6">
+		<h1 class="title is-2 mb-3">MV Todo</h1>
 
-<p>To-do items.</p>
+		<p class="subtitle is-6 mb-5">Because remembering is hard.</p>
 
-<button onclick={login}>Log in with GitHub</button>
+		<hr />
+
+		<button class="button is-fullwidth" type="button" onclick={login}> Log in with GitHub </button>
+	</div>
+</div>
+
+<style>
+	.splash-container {
+		min-height: 80vh;
+	}
+
+	.login-box {
+		width: 100%;
+		max-width: 420px;
+	}
+</style>
