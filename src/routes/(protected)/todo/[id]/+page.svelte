@@ -37,7 +37,7 @@
 	</form>
 
 	<div class="is-flex is-justify-content-space-between is-align-items-center mt-4">
-		<button class="button" type="submit" form="edit-todo">Save</button>
+		<button class="button is-link" type="submit" form="edit-todo"> Save </button>
 
 		{#if !data.todo.done}
 			<form method="POST" action="?/complete">

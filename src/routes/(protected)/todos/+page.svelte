@@ -38,7 +38,7 @@
 		</div>
 
 		<div class="control">
-			<button class="button" type="submit">Add</button>
+			<button class="button is-link" type="submit">Add</button>
 		</div>
 	</div>
 </form>

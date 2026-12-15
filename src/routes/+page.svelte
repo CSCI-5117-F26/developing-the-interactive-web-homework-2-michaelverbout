@@ -21,7 +21,9 @@
 
 		<hr />
 
-		<button class="button is-fullwidth" type="button" onclick={login}> Log in with GitHub </button>
+		<button class="button is-link is-fullwidth" type="button" onclick={login}>
+			Log in with GitHub
+		</button>
 	</div>
 </div>
 

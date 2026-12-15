@@ -26,14 +26,28 @@ a:hover {
 	color: #c4c9d8;
 }
 
-.tabs li.is-active a {
-	color: #bfcaff;
+.tabs.is-boxed li.is-active a {
+	background-color: #303451;
+	border-color: #818cf8;
+	color: #d9dfff;
+}
+
+.tabs.is-boxed li:not(.is-active) a:hover {
+	background-color: #242838;
+	border-color: #50556b;
+	color: #e8eaf2;
 }
 
 .input::placeholder,
 .textarea::placeholder {
 	color: #a5adbf;
 	opacity: 1;
+}
+
+.input:focus,
+.textarea:focus {
+	border-color: #818cf8;
+	box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.2);
 }
 
 hr {
@@ -46,6 +60,24 @@ hr {
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
+}
+
+.button.is-link {
+	background-color: #818cf8;
+	border-color: #818cf8;
+	color: #101827;
+	font-weight: 500;
+}
+
+.button.is-link:hover {
+	background-color: #a5b4fc;
+	border-color: #a5b4fc;
+	color: #101827;
+}
+
+.button.is-link:focus-visible {
+	outline: 2px solid #bfcaff;
+	outline-offset: 2px;
 }
 
 @media screen and (max-width: 768px) {
