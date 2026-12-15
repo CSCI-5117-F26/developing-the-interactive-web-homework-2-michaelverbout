@@ -2,8 +2,6 @@
 
 Instructions can be [found on canvas](https://canvas.umn.edu/courses/579310/pages/homework-2)
 
-Please fill out all of the following sections to help us grade your submission:
-
 ## Student (to be completed individually)
 
 - Michael VerBout, verbo032@umn.edu
@@ -14,9 +12,9 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Challenge Task
 
-- I started the challenge task: [yes/no]
-- I completed the challenge task: [yes/no]
+- I started the challenge task: no
+- I completed the challenge task: no
 
 ## Any Extra Notes?
 
-Fill in this with anything else you would like us to know about your submission.
+None
