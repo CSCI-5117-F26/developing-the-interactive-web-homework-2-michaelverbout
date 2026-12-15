@@ -40,3 +40,20 @@ hr {
 	background-color: #50556b;
 	height: 1px;
 }
+
+.todo-preview {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+@media screen and (max-width: 768px) {
+	.section {
+		padding: 1.5rem 1rem;
+	}
+
+	.box {
+		padding: 1rem;
+	}
+}

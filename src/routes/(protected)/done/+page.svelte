@@ -27,11 +27,14 @@
 <ul>
 	{#each data.todos as todo (todo.id)}
 		<li class="box mb-3 is-flex is-align-items-center is-justify-content-space-between">
-			<a class="has-text-weight-medium" href={resolve('/(protected)/todo/[id]', { id: todo.id })}>
+			<a
+				class="todo-preview has-text-weight-medium mr-3"
+				href={resolve('/(protected)/todo/[id]', { id: todo.id })}
+			>
 				<s>{todo.text}</s>
 			</a>
 
-			<span class="tag is-success is-light">Completed</span>
+			<span class="tag is-success is-light is-flex-shrink-0">Completed</span>
 		</li>
 	{/each}
 </ul>

@@ -8,7 +8,7 @@
 </svelte:head>
 
 <div class="error-container is-flex is-align-items-center is-justify-content-center">
-	<div class="box error-box has-text-centered p-6">
+	<div class="box error-box has-text-centered">
 		<h1 class="title is-1 mb-3">{page.status}</h1>
 
 		{#if page.status === 404}
@@ -33,5 +33,6 @@
 	.error-box {
 		width: 100%;
 		max-width: 480px;
+		padding: 2.5rem 1.5rem;
 	}
 </style>
